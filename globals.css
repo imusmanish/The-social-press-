@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans text-gray-900 bg-white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar - ThePrint Style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-red rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand-darkred;
+}
+
+/* Typography - ThePrint Style */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif font-bold;
+}
+
+/* Article Content Styling */
+.article-content {
+  @apply text-gray-800 leading-relaxed;
+}
+
+.article-content h1 {
+  @apply text-4xl font-serif font-bold mt-8 mb-4 text-gray-900;
+}
+
+.article-content h2 {
+  @apply text-3xl font-serif font-bold mt-6 mb-3 text-gray-900;
+}
+
+.article-content h3 {
+  @apply text-2xl font-serif font-bold mt-5 mb-3 text-gray-900;
+}
+
+.article-content p {
+  @apply mb-5 text-lg leading-relaxed;
+}
+
+.article-content ul,
+.article-content ol {
+  @apply ml-6 mb-5 space-y-2;
+}
+
+.article-content li {
+  @apply text-lg;
+}
+
+.article-content blockquote {
+  @apply border-l-4 border-brand-red pl-6 py-4 italic my-6 text-gray-700 bg-gray-50 rounded-r;
+}
+
+.article-content a {
+  @apply text-brand-red underline hover:text-brand-darkred transition-colors;
+}
+
+.article-content img {
+  @apply rounded-lg my-6 w-full shadow-md;
+}
+
+.article-content strong {
+  @apply font-bold text-gray-900;
+}
+
+/* Hindi Text */
+.hindi-text {
+  @apply font-hindi;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+
+/* Premium Badge */
+.premium-badge {
+  @apply bg-gradient-to-r from-premium-gold to-premium-darkgold text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+/* Card Styles - ThePrint Like */
+.news-card {
+  @apply bg-white rounded-none border-b border-gray-200 transition-all duration-300;
+}
+
+.news-card:hover {
+  @apply bg-gray-50;
+}
+
+.news-card-image {
+  @apply relative overflow-hidden;
+  aspect-ratio: 16/9;
+}
+
+.news-card-image img {
+  @apply w-full h-full object-cover transition-transform duration-500;
+}
+
+.news-card:hover .news-card-image img {
+  @apply scale-105;
+}
+
+/* Category Badge - ThePrint Style */
+.category-badge {
+  @apply bg-brand-red text-white px-2 py-1 text-xs font-bold uppercase tracking-wider;
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply bg-brand-red text-white px-6 py-3 font-semibold rounded hover:bg-brand-darkred transition-all duration-300 shadow-md hover:shadow-lg;
+}
+
+.btn-premium {
+  @apply bg-gradient-to-r from-premium-gold to-premium-darkgold text-brand-black px-6 py-3 font-bold rounded hover:shadow-xl transition-all duration-300;
+}
+
+.btn-outline {
+  @apply border-2 border-brand-red text-brand-red px-6 py-3 font-semibold rounded hover:bg-brand-red hover:text-white transition-all duration-300;
+}
+
+/* Top Banner - ThePrint Style */
+.top-banner {
+  @apply bg-brand-black text-white py-2 text-center text-sm;
+}
+
+/* Navigation Styles */
+.nav-link {
+  @apply text-gray-700 hover:text-brand-red font-medium transition-colors duration-200 relative;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-brand-red transition-all duration-300;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  @apply w-full;
+}
+
+/* Mega Menu */
+.mega-menu {
+  @apply absolute top-full left-0 right-0 bg-white shadow-2xl border-t-4 border-brand-red opacity-0 invisible transition-all duration-300;
+}
+
+.mega-menu-trigger:hover .mega-menu {
+  @apply opacity-100 visible;
+}
+
+/* Loading Animation */
+.spinner {
+  border: 3px solid rgba(230, 57, 70, 0.1);
+  border-left-color: #e63946;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Skeleton Loading */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+/* Premium Content Overlay */
+.premium-overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end justify-center p-6;
+}
+
+/* Trending Badge */
+.trending-badge {
+  @apply flex items-center space-x-1 bg-red-100 text-brand-red px-2 py-1 rounded text-xs font-bold;
+}
+
+/* Share Buttons */
+.share-button {
+  @apply p-2 rounded-full hover:bg-gray-100 transition-colors duration-200 text-gray-600 hover:text-brand-red;
+}
+
+/* Newsletter Input */
+input:focus,
+textarea:focus,
+select:focus {
+  @apply ring-2 ring-brand-red outline-none;
+}
+
+/* Mobile Menu Animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.mobile-menu-enter {
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* Hover Effects */
+.hover-lift {
+  @apply transition-transform duration-300;
+}
+
+.hover-lift:hover {
+  @apply -translate-y-1;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  @apply flex items-center space-x-2 text-sm text-gray-600 mb-4;
+}
+
+.breadcrumb a {
+  @apply hover:text-brand-red transition-colors;
+}
+
+/* Tag Cloud */
+.tag {
+  @apply inline-block bg-gray-100 hover:bg-brand-red hover:text-white text-gray-700 px-3 py-1 rounded-full text-sm transition-all duration-200 cursor-pointer;
+}
+
+/* Reading Progress Bar */
+.reading-progress {
+  @apply fixed top-0 left-0 h-1 bg-brand-red z-50 transition-all duration-150;
+}
+
+/* Comment Section */
+.comment {
+  @apply border-l-2 border-gray-200 pl-4 py-3 hover:border-brand-red transition-colors;
+}
+
+/* Search Highlight */
+mark {
+  @apply bg-yellow-200 px-1;
+}
+
+/* Video Player Overlay */
+.video-overlay {
+  @apply absolute inset-0 bg-black/60 flex items-center justify-center cursor-pointer transition-opacity duration-300;
+}
+
+.video-overlay:hover {
+  @apply bg-black/40;
+}
+
+/* Sticky Elements */
+.sticky-nav {
+  @apply sticky top-0 z-40 bg-white shadow-md transition-all duration-300;
+}
+
+/* Grid Layouts */
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 invisible transition-all duration-200;
+}
+
+.tooltip-trigger:hover .tooltip {
+  @apply opacity-100 visible;
+}
+
+/* Premium Section Styling */
+.premium-section {
+  @apply bg-gradient-to-br from-premium-gold/10 to-premium-darkgold/10 border-2 border-premium-gold/30 rounded-lg p-6;
+}
+
+/* Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
